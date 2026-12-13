@@ -131,6 +131,17 @@ class TestHelpers:
         assert func("FOO.HTML")
         assert not func("FOO.TXT")
 
+    def test_autoescape_select_defaults(self):
+        func = select_autoescape()
+
+        assert func("foo.html")
+        assert func("foo.htm")
+        assert func("foo.xml")
+        assert func("foo.xhtml")
+        assert func("foo.svg")
+        assert func("FOO.SVG")
+        assert not func("foo.txt")
+
 
 class TestEscapeUrlizeTarget:
     def test_escape_urlize_target(self):
