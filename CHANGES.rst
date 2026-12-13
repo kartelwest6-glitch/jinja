@@ -13,6 +13,9 @@ Unreleased
 -   Use modern packaging metadata with ``pyproject.toml`` instead of ``setup.cfg``.
     :pr:`1793`
 -   Use ``flit_core`` instead of ``setuptools`` as build backend.
+-   ``select_autoescape`` enables autoescaping for ``.xhtml`` and ``.svg``
+    templates by default, matching Flask. These XML-based formats can
+    contain script, so interpolated values should be escaped.
 
 
 Version 3.1.6
