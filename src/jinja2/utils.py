@@ -579,7 +579,7 @@ class LRUCache:
 
 
 def select_autoescape(
-    enabled_extensions: t.Collection[str] = ("html", "htm", "xml"),
+    enabled_extensions: t.Collection[str] = ("html", "htm", "xml", "xhtml", "svg"),
     disabled_extensions: t.Collection[str] = (),
     default_for_string: bool = True,
     default: bool = False,
@@ -615,6 +615,12 @@ def select_autoescape(
     value of `default`.
 
     For security reasons this function operates case insensitive.
+
+    .. versionchanged:: 3.2
+        ``xhtml`` and ``svg`` are included in the default enabled
+        extensions, matching Flask. XHTML and SVG are XML-based formats
+        that can contain script, so interpolated values should be escaped
+        by default.
 
     .. versionadded:: 2.9
     """
