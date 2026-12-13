@@ -235,12 +235,12 @@ on a per-template basis (HTML versus text for instance).
 .. autofunction:: jinja2.select_autoescape
 
 Here a recommended setup that enables autoescaping for templates ending
-in ``'.html'``, ``'.htm'`` and ``'.xml'`` and disabling it by default
+in ``'.html'``, ``'.htm'``, ``'.xml'``, ``'.xhtml'`` and ``'.svg'`` and disabling it by default
 for all other extensions.  You can use the :func:`~jinja2.select_autoescape`
 function for this::
 
     from jinja2 import Environment, PackageLoader, select_autoescape
-    env = Environment(autoescape=select_autoescape(['html', 'htm', 'xml']),
+    env = Environment(autoescape=select_autoescape(),
                       loader=PackageLoader('mypackage'))
 
 The :func:`~jinja.select_autoescape` function returns a function that
@@ -249,7 +249,7 @@ works roughly like this::
     def autoescape(template_name):
         if template_name is None:
             return False
-        if template_name.endswith(('.html', '.htm', '.xml'))
+        if template_name.endswith(('.html', '.htm', '.xml', '.xhtml', '.svg'))
 
 When implementing a guessing autoescape function, make sure you also
 accept `None` as valid template name.  This will be passed when generating
